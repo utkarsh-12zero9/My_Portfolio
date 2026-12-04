@@ -11,7 +11,6 @@ import { useEffect, useState } from "react";
 import DSAStats from "./Components/DSAStats";
 import GithubStats from "./Components/GithubStats";
 import Journey from "./Components/Journey";
-import InteractiveBackground from "./Components/InteractiveBackground";
 
 const SectionDivider = () => (
   <div className="relative py-7 overflow-hidden pointer-events-none z-10">
@@ -51,7 +50,7 @@ const App = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#050505]">
+      <div className="min-h-screen flex items-center justify-center bg-black">
         <div className="relative">
           {/* Container */}
           <div className="border-2 border-white/20 rounded-xl px-12 py-6 overflow-hidden relative">
@@ -77,36 +76,39 @@ const App = () => {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#050505] text-white selection:bg-[#00D4B4] selection:text-black">
-      <InteractiveBackground />
+    <div className="relative min-h-screen bg-black text-white selection:bg-[#00D4B4] selection:text-black">
       <CustomCursor />
-      <Header />
+      <div className="tech-font">
+        <Header />
+      </div>
       <Hero />
-      <SectionDivider />
-      <About />
-      <SectionDivider />
-      <Internships />
-      <SectionDivider />
-      <Projects />
-      <SectionDivider />
-      <section id="dsa" className="py-16 relative z-10">
-        <div className="container mx-auto px-6 lg:px-12">
-          <DSAStats codolioData={codolioData} />
-        </div>
-      </section>
-      <SectionDivider />
-      <section id="github" className="py-16 relative z-10">
-        <div className="container mx-auto px-6 lg:px-12">
-          <GithubStats username={githubUsername} />
-        </div>
-      </section>
-      <SectionDivider />
-      <Journey />
-      <SectionDivider />
-      <Resume />
-      <SectionDivider />
-      <Contact />
-      <Footer />
+      <div className="tech-font">
+        <SectionDivider />
+        <About />
+        <SectionDivider />
+        <Internships />
+        <SectionDivider />
+        <Projects />
+        <SectionDivider />
+        <section id="dsa" className="py-16 relative z-10">
+          <div className="container mx-auto px-6 lg:px-12">
+            <DSAStats codolioData={codolioData} />
+          </div>
+        </section>
+        <SectionDivider />
+        <section id="github" className="py-16 relative z-10">
+          <div className="container mx-auto px-6 lg:px-12">
+            <GithubStats username={githubUsername} />
+          </div>
+        </section>
+        <SectionDivider />
+        <Journey />
+        <SectionDivider />
+        <Resume />
+        <SectionDivider />
+        <Contact />
+        <Footer />
+      </div>
     </div>
   );
 };

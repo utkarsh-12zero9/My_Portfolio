@@ -11,13 +11,6 @@ const Hero = () => {
             id="home"
             className="min-h-screen relative flex items-center justify-center overflow-hidden pt-20"
         >
-            {/* Background Gradient Blobs */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-[#7B3FE4] rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob" />
-                <div className="absolute top-[20%] right-[-10%] w-[35vw] h-[35vw] bg-[#00D4B4] rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob animation-delay-2000" />
-                <div className="absolute bottom-[-10%] left-[20%] w-[45vw] h-[45vw] bg-[#7B3FE4] rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob animation-delay-4000" />
-            </div>
-
             <div className="container mx-auto px-8 md:px-16 lg:px-24 relative z-10 grid md:grid-cols-2 gap-12 items-center">
                 {/* Text Content */}
                 <motion.div
@@ -65,7 +58,7 @@ const Hero = () => {
                         </motion.a>
                         <motion.a
                             href="#contact"
-                            className="px-8 py-4 border border-white/20 text-white font-medium rounded-full hover:bg-[#00D4B4] hover:text-white transition-colors"
+                            className="px-8 py-4 border border-white text-white font-medium rounded-full hover:bg-[#00D4B4] hover:text-white transition-colors"
                             whileHover={{ scale: 1.02 }}
                             whileTap={{ scale: 0.98 }}
                         >
@@ -83,10 +76,6 @@ const Hero = () => {
                     transition={{ duration: 1, delay: 0.2 }}
                 >
                     <div className="relative w-full aspect-square max-w-[500px] mx-auto">
-                        {/* Abstract Shapes */}
-                        <div className="absolute inset-0 border border-white/10 rounded-full animate-spin-slow" />
-                        <div className="absolute inset-4 border border-white/5 rounded-full animate-spin-slow" style={{ animationDirection: 'reverse', animationDuration: '15s' }} />
-
                         {/* Image Container */}
                         <div className="absolute inset-10 rounded-full overflow-hidden border-2 border-white/10 backdrop-blur-sm">
                             <div className="absolute inset-0 bg-gradient-to-tr from-[#00D4B4]/20 to-[#7B3FE4]/20 mix-blend-overlay z-10" />

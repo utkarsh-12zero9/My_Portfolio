@@ -1,12 +1,11 @@
 import { motion } from 'framer-motion';
-import { useRef } from 'react';
 
 const About = () => {
     const skills = [
-        'JavaScript (ES6+)', 'React', 'Node.js', 'TypeScript',
-        'Tailwind CSS', 'Next.js', 'MongoDB', 'Python',
-        'C/C++', 'Java', 'Machine Learning', 'Redux Toolkit',
-        'Express.js', 'Git', 'GSAP', 'Framer Motion', 'DSA'
+        'LangChain', 'LangGraph', 'RAG', 'AI', 'Vibe Coding', 'Agentic AI (Learning)','JavaScript (ES6+)', 'React', 'Node.js', 'Express.js', 'TypeScript',
+        'Tailwind CSS', 'Next.js', 'WebSockets','MongoDB', 'Python',
+        'C/C++', 'Machine Learning', 'Redux Toolkit',
+        'Express.js', 'Git', 'GitHub', 'Sanity CMS', 'GSAP', 'Framer Motion', 'DSA', 'System Design', 'Operating Systems', 'Computer Networks', 'Database', 'Mobile App Development (Learning)'
     ];
 
     const education = [
@@ -55,7 +54,7 @@ const About = () => {
                             <h3 className="text-2xl font-bold text-white mb-6 font-['Montserrat']">Education</h3>
                             <div className="space-y-6">
                                 {education.map((edu, index) => (
-                                    <div key={index} className="border-l-2 border-[#00D4B4]/30 pl-6 py-1">
+                                    <div key={index} className="border-l-2 border-white pl-6 py-1">
                                         <h4 className="text-xl font-semibold text-white">{edu.degree}</h4>
                                         <p className="text-[#00D4B4]">{edu.institution}</p>
                                         <p className="text-sm text-gray-500 mt-1">{edu.year}</p>
@@ -77,7 +76,7 @@ const About = () => {
                             {skills.map((skill, index) => (
                                 <motion.div
                                     key={skill}
-                                    className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-gray-300 text-sm font-medium hover:bg-[#00D4B4]/10 hover:border-[#00D4B4]/30 hover:text-[#00D4B4] transition-colors cursor-default"
+                                    className="px-4 py-2 rounded-full bg-[#00D4B4]/8 border border-[#00D4B4]/20 text-gray-300 text-sm font-medium hover:bg-[#00D4B4]/10 hover:border-[#00D4B4]/30 hover:text-[#00D4B4] transition-colors cursor-default"
                                     initial={{ opacity: 0, scale: 0.8 }}
                                     whileInView={{ opacity: 1, scale: 1 }}
                                     viewport={{ once: true }}
@@ -89,7 +88,7 @@ const About = () => {
                             ))}
                         </div>
 
-                        <div className="mt-12 p-8 rounded-3xl bg-gradient-to-br from-[#00D4B4]/10 to-[#7B3FE4]/10 border border-white/5 relative overflow-hidden">
+                        <div className="mt-12 p-8 rounded-3xl bg-gradient-to-br from-[#00D4B4]/10 to-[#7B3FE4]/10 border border-white relative overflow-hidden">
                             <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-[#00D4B4] rounded-full blur-3xl opacity-20" />
                             <h4 className="text-xl font-bold text-white mb-4 relative z-10">Beyond Code</h4>
                             <ul className="space-y-3 text-gray-400 relative z-10">

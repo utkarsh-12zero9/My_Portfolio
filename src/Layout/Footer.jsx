@@ -26,7 +26,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="py-8 border-t border-white/5 relative z-10">
+    <footer className="py-8 border-t border-white relative z-10">
       <div className="container mx-auto px-8 md:px-16 lg:px-24 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="text-gray-400 text-sm font-['Inter']">
           © {new Date().getFullYear()} Utkarsh Kumar Singh.

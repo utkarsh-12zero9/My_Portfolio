@@ -1,4 +1,7 @@
+import { useState } from "react";
 import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
+import BusyMess from "../assets/Images/BusyMess.png";
+import KisanSetu from "../assets/Images/KisanSetu.png";
 import HomeMaid from "../assets/Images/HomeMaid.png";
 import ExamPortal from "../assets/Images/ExamPortal.png";
 import pdfIntelChatbot from "../assets/Images/pdfIntelChatbot.png";
@@ -15,7 +18,7 @@ const ProjectCard = ({ project, index }) => {
 
     return (
         <motion.div
-            className="group relative border border-white/10 bg-gray-950/60 overflow-hidden rounded-2xl hover:border-[#00F5D4]/70 hover:shadow-[0_0_35px_rgba(0,245,212,0.2)] transition-all duration-500 backdrop-blur-xl"
+            className="group relative border border-white bg-gray-950/60 overflow-hidden rounded-2xl hover:shadow-[0_0_35px_rgba(0,245,212,0.2)] transition-all duration-500 backdrop-blur-xl"
             onMouseMove={handleMouseMove}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -114,16 +117,36 @@ const ProjectCard = ({ project, index }) => {
 };
 
 const Projects = () => {
+    const [showAllProjects, setShowAllProjects] = useState(false);
+
     const projects = [
         {
-            title: "TeaserAI",
-            description: "AI-powered video teaser generator that transforms long videos into engaging highlights by extracting speech-to-text transcripts, identifying peak viral moments, and slicing ready-to-share teasers.",
-            category: "AI & ML",
-            link: 'https://teaserai.vercel.app/',
-            github: 'https://github.com/utkarsh-12zero9/TeaserAI',
-            image: pdfIntelChatbot,
-            tech: ["React.js", "FastAPI", "Gemini API", "GenAI"]
+            title: "KisanSetu",
+            description: "Direct-to-consumer and cultivator marketplace connecting local farmers with households with zero middlemen, featuring city-wide harvest discovery, real-time mandi benchmarks, instant order broadcasts, and 4-digit OTP doorstep handover verification.",
+            category: "AgriTech",
+            link: "https://kisan-setu-dev.vercel.app/",
+            github: "https://github.com/utkarsh-12zero9/KisanSetu",
+            image: KisanSetu,
+            tech: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "MongoDB"]
         },
+        {
+            title: "Busy-mess",
+            description: "Billing, khata ledger, and udhar management web app built for retail shops and small businesses, featuring rapid POS billing, customer credit tracking, one-tap WhatsApp invoices, and automated net profit calculations.",
+            category: "FinTech & SaaS",
+            link: "https://busymess.vercel.app/",
+            github: "https://github.com/utkarsh-12zero9/Busy-mess",
+            image: BusyMess,
+            tech: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "MongoDB"]
+        },
+        // {
+        //     title: "TeaserAI",
+        //     description: "AI-powered video teaser generator that transforms long videos into engaging highlights by extracting speech-to-text transcripts, identifying peak viral moments, and slicing ready-to-share teasers.",
+        //     category: "AI & ML",
+        //     link: 'https://teaserai.vercel.app/',
+        //     github: 'https://github.com/utkarsh-12zero9/TeaserAI',
+        //     image: pdfIntelChatbot,
+        //     tech: ["React.js", "FastAPI", "Gemini API", "GenAI"]
+        // },
         {
             title: "RAG Chatbot",
             description: "Developed a Full-Stack RAG chatbot using Next.js, FastAPI, LangChain, Hugging Face LLMs, and FAISS for AI-powered document Q&A with vector embeddings, semantic retrieval, and Tesseract OCR.",
@@ -172,10 +195,22 @@ const Projects = () => {
                 </motion.div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {projects.map((project, index) => (
+                    {projects.slice(0, showAllProjects ? projects.length : 3).map((project, index) => (
                         <ProjectCard key={index} project={project} index={index} />
                     ))}
                 </div>
+                {projects.length > 3 && (
+                    <div className="mt-10 text-center">
+                        <button
+                            type="button"
+                            onClick={() => setShowAllProjects((showAll) => !showAll)}
+                            aria-expanded={showAllProjects}
+                            className="px-6 py-3 rounded-xl border border-[#00D4B4]/50 text-[#00D4B4] hover:bg-[#00D4B4]/10 transition-colors duration-300"
+                        >
+                            {showAllProjects ? "Show less" : "Show more"}
+                        </button>
+                    </div>
+                )}
             </div>
         </section>
     );

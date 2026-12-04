@@ -74,7 +74,7 @@ const GithubStats = ({ username = 'utkarsh-12zero9' }) => {
             {/* Header */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
-                    <div className="p-3 bg-white/5 rounded-2xl border border-white/10 shadow-[0_0_15px_rgba(0,212,180,0.1)]">
+                    <div className="p-3 bg-white/5 rounded-2xl border border-white shadow-[0_0_15px_rgba(0,212,180,0.1)]">
                         <FaGithub className="text-3xl text-[#00D4B4]" />
                     </div>
                     <div>
@@ -104,7 +104,7 @@ const GithubStats = ({ username = 'utkarsh-12zero9' }) => {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Overview Card */}
                 <motion.div
-                    className="lg:col-span-5 bg-gradient-to-br from-gray-950/80 to-black/90 p-6 md:p-8 rounded-3xl border border-white/10 hover:border-[#00F5D4]/60 hover:shadow-[0_0_35px_rgba(0,245,212,0.18)] transition-all duration-500 backdrop-blur-xl shadow-xl flex flex-col justify-between"
+                    className="lg:col-span-5 bg-gradient-to-br from-gray-950/80 to-black/90 p-6 md:p-8 rounded-3xl border border-white hover:shadow-[0_0_35px_rgba(0,245,212,0.18)] transition-all duration-500 backdrop-blur-xl shadow-xl flex flex-col justify-between"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -121,7 +121,7 @@ const GithubStats = ({ username = 'utkarsh-12zero9' }) => {
                         </div>
 
                         <div className="grid grid-cols-2 gap-4 my-4">
-                            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 group hover:border-[#00F5D4]/50 hover:bg-[#00F5D4]/10 hover:shadow-[0_0_20px_rgba(0,245,212,0.15)] transition-all duration-300">
+                            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white group hover:bg-[#00F5D4]/10 hover:shadow-[0_0_20px_rgba(0,245,212,0.15)] transition-all duration-300">
                                 <div className="flex items-center gap-2 text-gray-400 text-xs mb-1">
                                     <FaBookBookmark className="text-[#00F5D4]" />
                                     <span>Public Repos</span>
@@ -131,7 +131,7 @@ const GithubStats = ({ username = 'utkarsh-12zero9' }) => {
                                 </span>
                             </div>
 
-                            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 group hover:border-[#00F5D4]/50 hover:bg-[#00F5D4]/10 hover:shadow-[0_0_20px_rgba(0,245,212,0.15)] transition-all duration-300">
+                            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white group hover:bg-[#00F5D4]/10 hover:shadow-[0_0_20px_rgba(0,245,212,0.15)] transition-all duration-300">
                                 <div className="flex items-center gap-2 text-gray-400 text-xs mb-1">
                                     <FaCode className="text-emerald-400" />
                                     <span>Original Builds</span>
@@ -141,7 +141,7 @@ const GithubStats = ({ username = 'utkarsh-12zero9' }) => {
                                 </span>
                             </div>
 
-                            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 group hover:border-[#00F5D4]/50 hover:bg-[#00F5D4]/10 hover:shadow-[0_0_20px_rgba(0,245,212,0.15)] transition-all duration-300">
+                            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white group hover:bg-[#00F5D4]/10 hover:shadow-[0_0_20px_rgba(0,245,212,0.15)] transition-all duration-300">
                                 <div className="flex items-center gap-2 text-gray-400 text-xs mb-1">
                                     <FaArrowTrendUp className="text-[#00F5D4]" />
                                     <span>Core Stacks</span>
@@ -151,7 +151,7 @@ const GithubStats = ({ username = 'utkarsh-12zero9' }) => {
                                 </span>
                             </div>
 
-                            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 group hover:border-[#00F5D4]/50 hover:bg-[#00F5D4]/10 hover:shadow-[0_0_20px_rgba(0,245,212,0.15)] transition-all duration-300">
+                            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white group hover:bg-[#00F5D4]/10 hover:shadow-[0_0_20px_rgba(0,245,212,0.15)] transition-all duration-300">
                                 <div className="flex items-center gap-2 text-gray-400 text-xs mb-1">
                                     <FaStar className="text-amber-400" />
                                     <span>Active Journey</span>
@@ -163,7 +163,7 @@ const GithubStats = ({ username = 'utkarsh-12zero9' }) => {
                         </div>
                     </div>
 
-                    <div className="pt-6 border-t border-white/5 flex items-center justify-between text-xs text-gray-400 font-['Inter']">
+                    <div className="pt-6 border-t border-white flex items-center justify-between text-xs text-gray-400 font-['Inter']">
                         <span>User: <strong className="text-white">@{username}</strong></span>
                         <span>Since: <strong className="text-white">{profile?.created_at ? new Date(profile.created_at).getFullYear() : '2023'}</strong></span>
                     </div>
@@ -171,7 +171,7 @@ const GithubStats = ({ username = 'utkarsh-12zero9' }) => {
 
                 {/* Top Languages Card */}
                 <motion.div
-                    className="lg:col-span-7 bg-gradient-to-br from-gray-950/80 to-black/90 p-6 md:p-8 rounded-3xl border border-white/10 hover:border-[#00F5D4]/60 hover:shadow-[0_0_35px_rgba(0,245,212,0.18)] transition-all duration-500 backdrop-blur-xl shadow-xl flex flex-col justify-between"
+                    className="lg:col-span-7 bg-gradient-to-br from-gray-950/80 to-black/90 p-6 md:p-8 rounded-3xl border border-white hover:shadow-[0_0_35px_rgba(0,245,212,0.18)] transition-all duration-500 backdrop-blur-xl shadow-xl flex flex-col justify-between"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -190,7 +190,7 @@ const GithubStats = ({ username = 'utkarsh-12zero9' }) => {
 
                         {/* Language Progress Bar Combined */}
                         {languages.length > 0 && (
-                            <div className="h-3.5 w-full rounded-full bg-white/5 flex overflow-hidden p-0.5 border border-white/10 mb-6">
+                            <div className="h-3.5 w-full rounded-full bg-white/5 flex overflow-hidden p-0.5 border border-white mb-6">
                                 {languages.map((lang, idx) => (
                                     <div
                                         key={idx}
@@ -238,7 +238,7 @@ const GithubStats = ({ username = 'utkarsh-12zero9' }) => {
                         </div>
                     </div>
 
-                    <div className="pt-6 mt-4 border-t border-white/5 flex items-center justify-between text-xs text-gray-500">
+                    <div className="pt-6 mt-4 border-t border-white flex items-center justify-between text-xs text-gray-500">
                         <span>Calculated across all public repositories</span>
                         <span className="text-[#00D4B4] font-mono">Live API Sync</span>
                     </div>

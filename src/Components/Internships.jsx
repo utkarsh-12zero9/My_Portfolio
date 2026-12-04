@@ -12,7 +12,7 @@ const InternshipCard = ({ internship, index }) => {
 
     return (
         <motion.div
-            className="group relative border border-white/10 bg-gray-950/60 overflow-hidden rounded-3xl hover:border-[#00F5D4]/60 hover:shadow-[0_0_35px_rgba(0,245,212,0.16)] transition-all duration-500 backdrop-blur-xl"
+            className="group relative border border-white bg-gray-950/60 overflow-hidden rounded-3xl hover:shadow-[0_0_35px_rgba(0,245,212,0.16)] transition-all duration-500 backdrop-blur-xl"
             onMouseMove={handleMouseMove}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -85,7 +85,7 @@ const InternshipCard = ({ internship, index }) => {
 
                 {/* Technologies Badge */}
                 {internship.technologies && (
-                    <div className="mt-6 pt-6 border-t border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="mt-6 pt-6 border-t border-white flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex flex-wrap gap-2">
                             {internship.technologies.map((tech, idx) => (
                                 <span

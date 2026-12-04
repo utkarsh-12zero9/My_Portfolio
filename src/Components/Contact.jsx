@@ -64,7 +64,7 @@ const Contact = () => {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-5 gap-12 bg-[#121212]/50 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-12">
+          <div className="grid md:grid-cols-5 gap-12 bg-[#121212]/50 backdrop-blur-xl border border-white rounded-3xl p-8 md:p-12">
             {/* Social Links */}
             <div className="md:col-span-2 flex flex-col justify-between space-y-8">
               <div>
@@ -89,7 +89,7 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl bg-gradient-to-br from-[#00D4B4]/10 to-[#7B3FE4]/10 border border-white/5">
+              <div className="p-6 rounded-2xl bg-gradient-to-br from-[#00D4B4]/10 to-[#7B3FE4]/10 border border-white">
                 <p className="text-sm text-gray-400">
                   "The only way to do great work is to love what you do."
                 </p>

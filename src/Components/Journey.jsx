@@ -46,7 +46,7 @@ const journey = [
     {
         year: "2026",
         title: "Current Focus: AI & ML",
-        description: "Currently specializing in Machine Learning, building scalable architectures, and preparing for the next big transition in my career.",
+        description: "Currently specializing in AI and ML, building scalable architectures, and preparing for the next big transition in my career.",
         status: "Evolving",
         color: "#7B3FE4"
     }
@@ -65,10 +65,10 @@ const JourneyCard = ({ milestone, index }) => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
                 >
-                    <span className="text-4xl md:text-7xl font-bold font-['Montserrat'] text-white/20 group-hover:text-[#00D4B4]/40 transition-colors duration-500">
+                    <span className="text-4xl md:text-7xl font-bold font-['Montserrat'] text-[#00D4B4] transition-colors duration-500">
                         {milestone.year}
                     </span>
-                    <h3 className="text-xl md:text-2xl font-bold text-white mt-1 md:mt-2 font-['Montserrat'] group-hover:text-[#00D4B4] transition-colors">
+                    <h3 className="text-xl md:text-2xl font-bold text-white mt-1 md:mt-2 font-['Montserrat'] transition-colors">
                         {milestone.title}
                     </h3>
                     <div className="flex items-center gap-2 mt-1">
@@ -84,7 +84,7 @@ const JourneyCard = ({ milestone, index }) => {
             <div className="absolute left-0 top-0 bottom-[-64px] md:bottom-0 md:relative md:left-auto md:top-auto md:flex md:justify-center md:w-auto">
                 <div className="w-0.5 h-full bg-gradient-to-b from-[#00D4B4]/50 via-white/10 to-[#7B3FE4]/50 absolute top-0 bottom-0 left-[7px] md:left-1/2 md:-translate-x-1/2" />
                 <motion.div
-                    className="w-5 h-5 rounded-full bg-[#050505] border-4 border-[#00D4B4] relative z-10 mt-2 md:mt-0 shadow-[0_0_12px_#00D4B4] group-hover:scale-125 transition-transform"
+                    className="w-5 h-5 rounded-full bg-black border-4 border-[#00D4B4] relative z-10 mt-2 md:mt-0 shadow-[0_0_12px_#00D4B4] group-hover:scale-125 transition-transform"
                     initial={{ scale: 0 }}
                     whileInView={{ scale: 1 }}
                     viewport={{ once: true }}
@@ -101,7 +101,7 @@ const JourneyCard = ({ milestone, index }) => {
                     transition={{ duration: 0.6 }}
                     className="w-full"
                 >
-                    <div className={`p-6 rounded-2xl bg-white/[0.02] border border-white/5 group-hover:border-[#00D4B4]/30 group-hover:bg-white/[0.04] transition-all duration-500 backdrop-blur-sm max-w-md ${!isEven ? 'md:ml-auto' : ''}`}>
+                    <div className={`p-6 rounded-2xl bg-white/[0.02] border border-white group-hover:bg-white/[0.04] transition-all duration-500 backdrop-blur-sm max-w-md ${!isEven ? 'md:ml-auto' : ''}`}>
                         <p className="text-gray-400 text-base md:text-sm leading-relaxed font-['Inter'] group-hover:text-gray-300 transition-colors">
                             {milestone.description}
                         </p>

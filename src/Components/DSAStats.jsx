@@ -94,7 +94,7 @@ const DSAStats = ({ codolioData }) => {
             {/* Header / Intro */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="flex items-center gap-4">
-                    <div className="p-3 bg-white/5 rounded-2xl border border-white/10">
+                    <div className="p-3 bg-white/5 rounded-2xl border border-white">
                         <FaCode className="text-3xl text-[#00D4B4]" />
                     </div>
                     <div>
@@ -110,7 +110,7 @@ const DSAStats = ({ codolioData }) => {
                 {/* Score Cards */}
                 <div className="lg:col-span-4 h-full grid grid-cols-2 lg:flex lg:flex-col gap-4 md:gap-6">
                     <motion.div
-                        className="bg-gradient-to-br from-[#0a0a0a] to-[#0d0d0d] p-4 sm:p-6 md:p-8 rounded-[2rem] border border-white/5 flex flex-col items-center justify-center text-center group hover:border-[#00D4B4]/20 transition-colors"
+                        className="bg-gradient-to-br from-[#0a0a0a] to-[#0d0d0d] p-4 sm:p-6 md:p-8 rounded-[2rem] border border-white flex flex-col items-center justify-center text-center group transition-colors"
                         initial={{ opacity: 0, scale: 0.95 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
@@ -121,7 +121,7 @@ const DSAStats = ({ codolioData }) => {
                         </h4>
                     </motion.div>
                     <motion.div
-                        className="bg-gradient-to-br from-[#0a0a0a] to-[#0d0d0d] p-4 sm:p-6 md:p-8 rounded-[2rem] border border-white/5 flex flex-col items-center justify-center text-center group hover:border-[#0092ff]/20 transition-colors"
+                        className="bg-gradient-to-br from-[#0a0a0a] to-[#0d0d0d] p-4 sm:p-6 md:p-8 rounded-[2rem] border border-white flex flex-col items-center justify-center text-center group transition-colors"
                         initial={{ opacity: 0, scale: 0.95 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
@@ -136,7 +136,7 @@ const DSAStats = ({ codolioData }) => {
 
                 {/* Heatmap Section */}
                 <motion.div
-                    className="lg:col-span-8 bg-[#0a0a0a] p-4 sm:p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] border border-white/5 overflow-hidden flex flex-col"
+                    className="lg:col-span-8 bg-[#0a0a0a] p-4 sm:p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] border border-white overflow-hidden flex flex-col"
                     initial={{ opacity: 0, x: 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -230,7 +230,7 @@ const DSAStats = ({ codolioData }) => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8">
                 {/* Total Contests Overview */}
                 <motion.div
-                    className="bg-[#0a0a0a] p-5 sm:p-7 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-white/5"
+                    className="bg-[#0a0a0a] p-5 sm:p-7 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-white"
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -280,7 +280,7 @@ const DSAStats = ({ codolioData }) => {
 
                 {/* Rating Graph (SVG) */}
                 <motion.div
-                    className="bg-[#0a0a0a] p-5 sm:p-7 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-white/5 flex flex-col"
+                    className="bg-[#0a0a0a] p-5 sm:p-7 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-white flex flex-col"
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -377,7 +377,7 @@ const DSAStats = ({ codolioData }) => {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-8">
                 {/* Topic Analysis Bar Chart */}
                 <motion.div
-                    className="lg:col-span-8 bg-[#0a0a0a] p-5 sm:p-7 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-white/5"
+                    className="lg:col-span-8 bg-[#0a0a0a] p-5 sm:p-7 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-white"
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -410,7 +410,7 @@ const DSAStats = ({ codolioData }) => {
                 {/* Progress Donuts Column */}
                 <div className="lg:col-span-4 flex flex-col gap-6">
                     <motion.div
-                        className="bg-[#0a0a0a] p-5 sm:p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] border border-white/5 flex flex-col items-center flex-1"
+                        className="bg-[#0a0a0a] p-5 sm:p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] border border-white flex flex-col items-center flex-1"
                         initial={{ opacity: 0, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
@@ -447,15 +447,15 @@ const DSAStats = ({ codolioData }) => {
                             </div>
                         </div>
                         <div className="grid grid-cols-3 gap-2 w-full text-center">
-                            <div className="bg-white/[0.02] p-2 rounded-xl border border-white/5">
+                            <div className="bg-white/[0.02] p-2 rounded-xl border border-white">
                                 <div className="text-[#00D4B4] font-bold text-base">{aggregatedData.diffStats.easy}</div>
                                 <div className="text-[9px] text-gray-500 uppercase font-bold">Easy</div>
                             </div>
-                            <div className="bg-white/[0.02] p-2 rounded-xl border border-white/5">
+                            <div className="bg-white/[0.02] p-2 rounded-xl border border-white">
                                 <div className="text-yellow-500 font-bold text-base">{aggregatedData.diffStats.medium}</div>
                                 <div className="text-[9px] text-gray-500 uppercase font-bold">Medium</div>
                             </div>
-                            <div className="bg-white/[0.02] p-2 rounded-xl border border-white/5">
+                            <div className="bg-white/[0.02] p-2 rounded-xl border border-white">
                                 <div className="text-red-500 font-bold text-base">{aggregatedData.diffStats.hard}</div>
                                 <div className="text-[9px] text-gray-500 uppercase font-bold">Hard</div>
                             </div>
@@ -463,7 +463,7 @@ const DSAStats = ({ codolioData }) => {
                     </motion.div>
 
                     <motion.div
-                        className="bg-[#0a0a0a] p-4 sm:p-5 md:p-6 rounded-[2rem] md:rounded-[2.5rem] border border-white/5 flex flex-col items-center flex-1"
+                        className="bg-[#0a0a0a] p-4 sm:p-5 md:p-6 rounded-[2rem] md:rounded-[2.5rem] border border-white flex flex-col items-center flex-1"
                         initial={{ opacity: 0, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
@@ -476,7 +476,7 @@ const DSAStats = ({ codolioData }) => {
                             {aggregatedData.allBadges.slice(0, 6).map((badge, idx) => (
                                 <motion.div
                                     key={idx}
-                                    className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center p-2 group hover:scale-110 transition-transform"
+                                    className="w-12 h-12 rounded-xl bg-white/5 border border-white flex items-center justify-center p-2 group hover:scale-110 transition-transform"
                                     title={badge.name}
                                 >
                                     <img src={badge.icon} alt={badge.name} className="w-full h-full object-contain filter drop-shadow-[0_0_8px_rgba(255,255,255,0.2)]" />
@@ -544,7 +544,7 @@ const DSAStats = ({ codolioData }) => {
                                             </div>
 
                                             {user.rank && (
-                                                <div className="pt-4 border-t border-white/5">
+                                                <div className="pt-4 border-t border-white">
                                                     <div className="flex items-center justify-between">
                                                         <span className="text-gray-500 text-xs uppercase font-bold">Global Rank</span>
                                                         <span className="text-white font-mono font-bold gradient-text">{user.rank}</span>
