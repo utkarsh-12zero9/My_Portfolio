@@ -41,7 +41,7 @@ const CustomCursor = () => {
         <>
             {/* Center Glowing Dot */}
             <motion.div
-                className="fixed top-0 left-0 w-3 h-3 bg-[#00F5D4] rounded-full pointer-events-none z-[9999] shadow-[0_0_12px_#00F5D4,0_0_24px_#00F5D4]"
+                className="fixed top-0 left-0 w-3 h-3 bg-theme-accent rounded-full pointer-events-none z-[9999] shadow-[0_0_12px_var(--accent-color),0_0_24px_var(--accent-color)]"
                 animate={{
                     x: mousePosition.x - 6,
                     y: mousePosition.y - 6,
@@ -56,14 +56,16 @@ const CustomCursor = () => {
             />
             {/* Outer Luminous Follower Ring */}
             <motion.div
-                className="fixed top-0 left-0 w-9 h-9 border-2 border-[#00F5D4]/80 bg-[#00F5D4]/10 rounded-full pointer-events-none z-[9998] shadow-[0_0_20px_rgba(0,245,212,0.4)]"
+                className={`fixed top-0 left-0 w-9 h-9 border-2 rounded-full pointer-events-none z-[9998] shadow-[0_0_20px_var(--accent-glow-md)] transition-colors duration-200 ${
+                    isHovering
+                        ? 'border-theme-text bg-theme-accent/20'
+                        : 'border-theme-accent/80 bg-theme-accent/10'
+                }`}
                 animate={{
                     x: mousePosition.x - 18,
                     y: mousePosition.y - 18,
                     scale: isHovering ? 1.75 : 1,
                     opacity: isHovering ? 0.95 : 0.65,
-                    borderColor: isHovering ? '#7B3FE4' : 'rgba(0, 245, 212, 0.8)',
-                    backgroundColor: isHovering ? 'rgba(123, 63, 228, 0.15)' : 'rgba(0, 245, 212, 0.08)',
                 }}
                 transition={{
                     type: 'spring',

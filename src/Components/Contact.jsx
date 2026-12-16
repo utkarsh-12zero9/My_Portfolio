@@ -56,19 +56,19 @@ const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-6xl font-bold font-['Montserrat'] mb-6">
-              Let's <span className="text-[#00D4B4]">Connect</span>
+            <h2 className="text-4xl md:text-6xl font-bold font-['Montserrat'] mb-6 text-theme-text">
+              Let's <span className="text-theme-accent">Connect</span>
             </h2>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+            <p className="text-theme-text/75 text-lg max-w-2xl mx-auto">
               Have a project in mind or just want to chat? I'm always open to discussing new opportunities and ideas.
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-5 gap-12 bg-[#121212]/50 backdrop-blur-xl border border-white rounded-3xl p-8 md:p-12">
+          <div className="grid md:grid-cols-5 gap-12 bg-theme-bg/90 backdrop-blur-xl border border-theme-text/25 rounded-3xl p-8 md:p-12 shadow-[0_0_40px_var(--accent-glow-sm)]">
             {/* Social Links */}
             <div className="md:col-span-2 flex flex-col justify-between space-y-8">
               <div>
-                <h3 className="text-2xl font-bold text-white mb-6">Find me on</h3>
+                <h3 className="text-2xl font-bold text-theme-accent mb-6">Find me on</h3>
                 <div className="flex flex-col gap-4">
                   {socialLinks.map((link) => (
                     <a
@@ -76,9 +76,9 @@ const Contact = () => {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-4 text-gray-400 hover:text-[#00D4B4] transition-colors group"
+                      className="flex items-center gap-4 text-theme-text/80 hover:text-theme-accent transition-colors group"
                     >
-                      <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-[#00D4B4]/10 transition-colors">
+                      <div className="w-10 h-10 rounded-full bg-theme-text/5 border border-theme-text/15 flex items-center justify-center group-hover:bg-theme-accent/15 group-hover:border-theme-accent/50 transition-colors">
                         <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                           <path d={link.icon} />
                         </svg>
@@ -89,11 +89,11 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl bg-gradient-to-br from-[#00D4B4]/10 to-[#7B3FE4]/10 border border-white">
-                <p className="text-sm text-gray-400">
+              <div className="p-6 rounded-2xl bg-gradient-to-br from-theme-accent/12 to-theme-bg border border-theme-text/25">
+                <p className="text-sm text-theme-text/80">
                   "The only way to do great work is to love what you do."
                 </p>
-                <p className="text-xs text-[#00D4B4] mt-2">- Steve Jobs</p>
+                <p className="text-xs text-theme-accent mt-2 font-medium">- Steve Jobs</p>
               </div>
             </div>
 
@@ -101,7 +101,7 @@ const Contact = () => {
             <div className="md:col-span-3">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-400 mb-2">Name</label>
+                  <label htmlFor="name" className="block text-sm font-medium text-theme-text/80 mb-2">Name</label>
                   <input
                     type="text"
                     id="name"
@@ -109,12 +109,12 @@ const Contact = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-[#00D4B4] focus:ring-1 focus:ring-[#00D4B4] outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-theme-text/5 border border-theme-text/20 text-theme-text placeholder-theme-text/40 focus:border-theme-accent focus:ring-1 focus:ring-theme-accent outline-none transition-all"
                     placeholder="John Doe"
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                  <label htmlFor="email" className="block text-sm font-medium text-theme-text/80 mb-2">Email</label>
                   <input
                     type="email"
                     id="email"
@@ -122,12 +122,12 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-[#00D4B4] focus:ring-1 focus:ring-[#00D4B4] outline-none transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-theme-text/5 border border-theme-text/20 text-theme-text placeholder-theme-text/40 focus:border-theme-accent focus:ring-1 focus:ring-theme-accent outline-none transition-all"
                     placeholder="john@example.com"
                   />
                 </div>
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                  <label htmlFor="message" className="block text-sm font-medium text-theme-text/80 mb-2">Message</label>
                   <textarea
                     id="message"
                     name="message"
@@ -135,14 +135,14 @@ const Contact = () => {
                     onChange={handleChange}
                     required
                     rows={4}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:border-[#00D4B4] focus:ring-1 focus:ring-[#00D4B4] outline-none transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-theme-text/5 border border-theme-text/20 text-theme-text placeholder-theme-text/40 focus:border-theme-accent focus:ring-1 focus:ring-theme-accent outline-none transition-all resize-none"
                     placeholder="Tell me about your project..."
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-xl bg-gradient-to-r from-[#00D4B4] to-[#7B3FE4] text-black font-bold text-lg hover:shadow-[0_0_25px_rgba(0,212,180,0.35)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-[1.01] active:scale-[0.99]"
+                  className="w-full py-4 rounded-xl bg-theme-accent text-theme-bg font-bold text-lg hover:bg-theme-text hover:shadow-[0_0_25px_var(--accent-glow-lg)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-[1.01] active:scale-[0.99]"
                 >
                   {isSubmitting ? 'Sending...' : 'Send Message'}
                 </button>

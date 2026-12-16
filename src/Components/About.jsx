@@ -37,11 +37,11 @@ const About = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
                     >
-                        <h2 className="text-4xl md:text-6xl font-bold font-['Montserrat'] mb-8">
-                            About <span className="text-[#00D4B4]">Me</span>
+                        <h2 className="text-4xl md:text-6xl font-bold font-['Montserrat'] mb-8 text-theme-text">
+                            About <span className="text-theme-accent">Me</span>
                         </h2>
 
-                        <div className="space-y-6 text-lg text-gray-400 font-['Inter'] leading-relaxed">
+                        <div className="space-y-6 text-lg text-theme-text/80 font-['Inter'] leading-relaxed">
                             <p>
                                 I’m a passionate Software Engineer based in Ghaziabad, India. My journey in tech started with a curiosity for how things work on the web, which evolved into engineering scalable, high-performance web applications and AI-driven solutions.
                             </p>
@@ -51,13 +51,13 @@ const About = () => {
                         </div>
 
                         <div className="mt-12">
-                            <h3 className="text-2xl font-bold text-white mb-6 font-['Montserrat']">Education</h3>
+                            <h3 className="text-2xl font-bold text-theme-accent mb-6 font-['Montserrat']">Education</h3>
                             <div className="space-y-6">
                                 {education.map((edu, index) => (
-                                    <div key={index} className="border-l-2 border-white pl-6 py-1">
-                                        <h4 className="text-xl font-semibold text-white">{edu.degree}</h4>
-                                        <p className="text-[#00D4B4]">{edu.institution}</p>
-                                        <p className="text-sm text-gray-500 mt-1">{edu.year}</p>
+                                    <div key={index} className="border-l-2 border-theme-accent/70 pl-6 py-1">
+                                        <h4 className="text-xl font-semibold text-theme-text">{edu.degree}</h4>
+                                        <p className="text-theme-accent font-medium">{edu.institution}</p>
+                                        <p className="text-sm text-theme-text/60 mt-1">{edu.year}</p>
                                     </div>
                                 ))}
                             </div>
@@ -71,12 +71,12 @@ const About = () => {
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.2 }}
                     >
-                        <h3 className="text-2xl font-bold text-white mb-8 font-['Montserrat']">Technical Arsenal</h3>
+                        <h3 className="text-2xl font-bold text-theme-accent mb-8 font-['Montserrat']">Technical Arsenal</h3>
                         <div className="flex flex-wrap gap-3">
                             {skills.map((skill, index) => (
                                 <motion.div
                                     key={skill}
-                                    className="px-4 py-2 rounded-full bg-[#00D4B4]/8 border border-[#00D4B4]/20 text-gray-300 text-sm font-medium hover:bg-[#00D4B4]/10 hover:border-[#00D4B4]/30 hover:text-[#00D4B4] transition-colors cursor-default"
+                                    className="px-4 py-2 rounded-full bg-theme-accent/8 border border-theme-accent/25 text-theme-text text-sm font-medium hover:bg-theme-accent/15 hover:border-theme-accent/60 hover:text-theme-text hover:shadow-[0_0_15px_var(--accent-glow-sm)] transition-all cursor-default"
                                     initial={{ opacity: 0, scale: 0.8 }}
                                     whileInView={{ opacity: 1, scale: 1 }}
                                     viewport={{ once: true }}
@@ -88,20 +88,20 @@ const About = () => {
                             ))}
                         </div>
 
-                        <div className="mt-12 p-8 rounded-3xl bg-gradient-to-br from-[#00D4B4]/10 to-[#7B3FE4]/10 border border-white relative overflow-hidden">
-                            <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-[#00D4B4] rounded-full blur-3xl opacity-20" />
-                            <h4 className="text-xl font-bold text-white mb-4 relative z-10">Beyond Code</h4>
-                            <ul className="space-y-3 text-gray-400 relative z-10">
+                        <div className="mt-12 p-8 rounded-3xl bg-gradient-to-br from-theme-accent/12 to-theme-bg border border-theme-text/25 hover:border-theme-accent/50 transition-colors relative overflow-hidden">
+                            <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-theme-accent rounded-full blur-3xl opacity-25" />
+                            <h4 className="text-xl font-bold text-theme-accent mb-4 relative z-10">Beyond Code</h4>
+                            <ul className="space-y-3 text-theme-text/80 relative z-10">
                                 <li className="flex items-center gap-3">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#00D4B4]" />
+                                    <span className="w-1.5 h-1.5 rounded-full bg-theme-accent" />
                                     Member of DevUp Club, KIET
                                 </li>
                                 <li className="flex items-center gap-3">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#7B3FE4]" />
+                                    <span className="w-1.5 h-1.5 rounded-full bg-theme-text" />
                                     Team Player
                                 </li>
                                 <li className="flex items-center gap-3">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#00D4B4]" />
+                                    <span className="w-1.5 h-1.5 rounded-full bg-theme-accent" />
                                     Quick Learner
                                 </li>
                             </ul>

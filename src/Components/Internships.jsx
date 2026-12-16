@@ -12,7 +12,7 @@ const InternshipCard = ({ internship, index }) => {
 
     return (
         <motion.div
-            className="group relative border border-white bg-gray-950/60 overflow-hidden rounded-3xl hover:shadow-[0_0_35px_rgba(0,245,212,0.16)] transition-all duration-500 backdrop-blur-xl"
+            className="group relative border border-theme-text/25 bg-theme-bg/90 overflow-hidden rounded-3xl hover:border-theme-accent/60 hover:shadow-[0_0_35px_var(--accent-glow-sm)] transition-all duration-500 backdrop-blur-xl"
             onMouseMove={handleMouseMove}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -26,8 +26,8 @@ const InternshipCard = ({ internship, index }) => {
                     background: useMotionTemplate`
                         radial-gradient(
                             650px circle at ${mouseX}px ${mouseY}px,
-                            rgba(0, 245, 212, 0.32),
-                            rgba(123, 63, 228, 0.16) 40%,
+                            color-mix(in srgb, var(--accent-color) 28%, transparent),
+                            color-mix(in srgb, var(--text-color) 8%, transparent) 40%,
                             transparent 80%
                         )
                     `,
@@ -39,7 +39,7 @@ const InternshipCard = ({ internship, index }) => {
                 <div className="flex items-start justify-between mb-6">
                     <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
-                            <h3 className="text-2xl font-bold font-['Montserrat'] text-white group-hover:text-[#00D4B4] transition-colors">
+                            <h3 className="text-2xl font-bold font-['Montserrat'] text-theme-accent group-hover:text-theme-text transition-colors">
                                 {internship.company}
                             </h3>
                             {internship.website && (
@@ -47,7 +47,7 @@ const InternshipCard = ({ internship, index }) => {
                                     href={internship.website}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="p-2 rounded-full bg-white/5 hover:bg-white/10 text-white/50 hover:text-white transition-all"
+                                    className="p-2 rounded-full bg-theme-text/5 hover:bg-theme-accent/20 text-theme-text/60 hover:text-theme-accent transition-all"
                                 >
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -55,10 +55,10 @@ const InternshipCard = ({ internship, index }) => {
                                 </a>
                             )}
                         </div>
-                        <p className="text-lg text-[#00D4B4]/80 font-['Inter'] font-medium mb-1">
+                        <p className="text-lg text-theme-text font-['Inter'] font-medium mb-1">
                             {internship.role}
                         </p>
-                        <p className="text-sm text-gray-500 font-['Inter']">
+                        <p className="text-sm text-theme-text/60 font-['Inter']">
                             {internship.duration}
                         </p>
                     </div>
@@ -75,8 +75,8 @@ const InternshipCard = ({ internship, index }) => {
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.1 + idx * 0.05, duration: 0.3 }}
                         >
-                            <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#00D4B4] flex-shrink-0" />
-                            <p className="text-gray-400 font-['Inter'] text-sm leading-relaxed">
+                            <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-theme-accent flex-shrink-0" />
+                            <p className="text-theme-text/80 font-['Inter'] text-sm leading-relaxed">
                                 {responsibility}
                             </p>
                         </motion.div>
@@ -85,12 +85,12 @@ const InternshipCard = ({ internship, index }) => {
 
                 {/* Technologies Badge */}
                 {internship.technologies && (
-                    <div className="mt-6 pt-6 border-t border-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="mt-6 pt-6 border-t border-theme-text/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex flex-wrap gap-2">
                             {internship.technologies.map((tech, idx) => (
                                 <span
                                     key={idx}
-                                    className="px-3 py-1 text-xs font-['Inter'] font-medium bg-white/5 text-[#00D4B4]/80 rounded-full border border-white/10"
+                                    className="px-3 py-1 text-xs font-['Inter'] font-medium bg-theme-text/5 text-theme-text rounded-full border border-theme-text/15 group-hover:border-theme-accent/35 transition-colors"
                                 >
                                     {tech}
                                 </span>
@@ -105,7 +105,7 @@ const InternshipCard = ({ internship, index }) => {
                                         href={internship.certificateUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-black bg-[#00D4B4] rounded-xl hover:bg-white transition-colors"
+                                        className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-theme-bg bg-theme-accent rounded-xl hover:bg-theme-text transition-colors"
                                     >
                                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -118,7 +118,7 @@ const InternshipCard = ({ internship, index }) => {
                                         href={internship.lorUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-white/10 border border-white/10 rounded-xl hover:bg-[#00D4B4] hover:text-black transition-colors"
+                                        className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-theme-text bg-theme-text/10 border border-theme-accent/40 rounded-xl hover:bg-theme-accent hover:text-theme-bg transition-colors"
                                     >
                                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -175,10 +175,10 @@ const Internships = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <h2 className="text-4xl md:text-6xl font-bold font-['Montserrat'] mb-6">
-                        Professional <span className="text-[#00D4B4]">Experience</span>
+                    <h2 className="text-4xl md:text-6xl font-bold font-['Montserrat'] mb-6 text-theme-text">
+                        Professional <span className="text-theme-accent">Experience</span>
                     </h2>
-                    <p className="text-gray-400 max-w-xl text-lg">
+                    <p className="text-theme-text/75 max-w-xl text-lg">
                         Industry experience working on real-world projects and leading development teams.
                     </p>
                 </motion.div>

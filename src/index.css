@@ -12,12 +12,28 @@
 }
 
 :root {
-  --bg-color: #000000;
-  --text-color: #ffffff;
-  --accent-primary: #00D4B4;
-  --accent-secondary: #7B3FE4;
-  --glass-border: rgba(255, 255, 255, 0.272);
-  --glass-bg: rgba(255, 255, 255, 0.03);
+  /* =====================================================================
+     MASTER THEME COLORS — Change these 3 values to retheme the whole site
+     ===================================================================== */
+  --bg-color: #080808;
+  --text-color: #CDCBCA;
+  --accent-color: #D41514;
+
+  /* Auto-derived tokens (update automatically from the 3 colors above) */
+  --surface-color: color-mix(in srgb, var(--bg-color) 95%, var(--text-color));
+  --accent-bright: color-mix(in srgb, var(--accent-color) 85%, #ffffff);
+  --accent-glow-sm: color-mix(in srgb, var(--accent-color) 18%, transparent);
+  --accent-glow-md: color-mix(in srgb, var(--accent-color) 30%, transparent);
+  --accent-glow-lg: color-mix(in srgb, var(--accent-color) 45%, transparent);
+  --glass-border: color-mix(in srgb, var(--text-color) 18%, transparent);
+  --glass-bg: color-mix(in srgb, var(--text-color) 3%, transparent);
+}
+
+@theme inline {
+  --color-theme-bg: var(--bg-color);
+  --color-theme-surface: var(--surface-color);
+  --color-theme-text: var(--text-color);
+  --color-theme-accent: var(--accent-color);
 }
 
 body {
@@ -31,8 +47,8 @@ body {
 }
 
 ::selection {
-  background: var(--accent-primary);
-  color: #000;
+  background: var(--accent-color);
+  color: var(--text-color);
 }
 
 * {
@@ -44,7 +60,7 @@ body {
 * {
   /* Firefox */
   scrollbar-width: thin;
-  scrollbar-color: #00D4B4 #0a0a0a;
+  scrollbar-color: var(--accent-color) var(--bg-color);
 }
 
 /* WebKit browsers (Chrome, Safari, Edge) */
@@ -54,16 +70,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: var(--bg-color);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #00D4B4;
+  background: var(--accent-color);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00E5C7;
+  background: var(--accent-bright);
 }
 
 /* Animations */
@@ -102,16 +118,19 @@ body {
 }
 
 .glass-panel-hover:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(0, 212, 180, 0.3);
-  box-shadow: 0 10px 30px -10px rgba(0, 212, 180, 0.15);
+  background: color-mix(in srgb, var(--accent-color) 5%, transparent);
+  border-color: var(--accent-glow-lg);
+  box-shadow: 0 10px 30px -10px var(--accent-glow-md);
 }
 
 /* Floating animation */
 @keyframes float-slow {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-10px);
   }
@@ -126,13 +145,14 @@ body {
   0% {
     background-position: 0% 50%;
   }
+
   100% {
     background-position: 200% 50%;
   }
 }
 
 .text-shimmer {
-  background: linear-gradient(90deg, #ffffff 0%, #00D4B4 50%, #ffffff 100%);
+  background: linear-gradient(90deg, var(--text-color) 0%, var(--accent-color) 50%, var(--text-color) 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

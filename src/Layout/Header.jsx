@@ -52,7 +52,7 @@ const Header = () => {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="glass-panel backdrop-blur-md rounded-full px-6 py-3 flex items-center justify-between md:gap-140 shadow-2xl shadow-black/20">
+        <div className="bg-theme-bg/85 border border-theme-text/20 backdrop-blur-md rounded-full px-6 py-3 flex items-center justify-between md:gap-140 shadow-[0_10px_35px_var(--accent-glow-sm)]">
           {/* Logo */}
           <motion.a
             href="#home"
@@ -61,8 +61,8 @@ const Header = () => {
             whileTap={{ scale: 0.95 }}
             onClick={(e) => handleNavClick(e, '#home')}
           >
-            <span className="text-white">Utkarsh</span>
-            <span className="text-[#00D4B4]">.</span>
+            <span className="text-theme-text">Utkarsh</span>
+            <span className="text-theme-accent">.</span>
           </motion.a>
 
           {/* Desktop Nav */}
@@ -72,15 +72,15 @@ const Header = () => {
                 key={link.name}
                 to={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="relative text-sm font-medium text-gray-300 hover:text-white transition-colors font-['Inter'] group"
+                className="relative text-sm font-semibold text-theme-accent hover:text-theme-text transition-colors font-['Inter'] group"
               >
                 {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#00D4B4] transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-theme-accent shadow-[0_0_8px_var(--accent-color)] transition-all duration-300 group-hover:w-full" />
               </Link>
             ))}
             <motion.a
               href="#resume"
-              className="px-5 py-2 bg-white text-black text-sm font-semibold rounded-full hover:bg-[#00D4B4] transition-colors"
+              className="px-5 py-2 bg-theme-bg border border-theme-accent/70 text-theme-text text-sm font-semibold rounded-full hover:bg-theme-accent hover:text-theme-bg hover:shadow-[0_0_20px_var(--accent-glow-lg)] transition-all"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={(e) => handleNavClick(e, '#resume')}
@@ -91,22 +91,22 @@ const Header = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-white p-1"
+            className="md:hidden text-theme-text p-1"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
             <div className="w-6 flex flex-col gap-1.5 items-end">
               <motion.span
                 animate={{ rotate: isOpen ? 45 : 0, y: isOpen ? 6 : 0 }}
-                className="w-full h-0.5 bg-white block origin-center transition-transform"
+                className="w-full h-0.5 bg-theme-text block origin-center transition-transform"
               />
               <motion.span
                 animate={{ opacity: isOpen ? 0 : 1 }}
-                className="w-4 h-0.5 bg-[#00D4B4] block transition-opacity"
+                className="w-4 h-0.5 bg-theme-accent block transition-opacity"
               />
               <motion.span
                 animate={{ rotate: isOpen ? -45 : 0, y: isOpen ? -6 : 0 }}
-                className="w-full h-0.5 bg-white block origin-center transition-transform"
+                className="w-full h-0.5 bg-theme-text block origin-center transition-transform"
               />
             </div>
           </button>
@@ -117,7 +117,7 @@ const Header = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed inset-0 z-40 bg-black/90 backdrop-blur-xl flex items-center justify-center md:hidden"
+            className="fixed inset-0 z-40 bg-theme-bg/95 backdrop-blur-xl flex items-center justify-center md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -127,7 +127,7 @@ const Header = () => {
                 <Link
                   key={link.name}
                   to={link.href}
-                  className="text-3xl font-['Montserrat'] font-bold text-white hover:text-[#00D4B4] transition-colors"
+                  className="text-3xl font-['Montserrat'] font-bold text-theme-accent hover:text-theme-text transition-colors"
                   onClick={(e) => handleNavClick(e, link.href)}
                 >
                   <motion.span
@@ -141,7 +141,7 @@ const Header = () => {
               ))}
               <motion.a
                 href="#resume"
-                className="mt-4 px-8 py-3 bg-[#00D4B4] text-black font-bold rounded-full text-lg"
+                className="mt-4 px-8 py-3 bg-theme-accent text-theme-bg font-bold rounded-full text-lg shadow-[0_0_25px_var(--accent-glow-lg)]"
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.5 }}

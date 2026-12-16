@@ -15,8 +15,8 @@ import Journey from "./Components/Journey";
 const SectionDivider = () => (
   <div className="relative py-7 overflow-hidden pointer-events-none z-10">
     <div className="max-w-6xl mx-auto px-8">
-      <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#00F5D4]/45 to-transparent relative shadow-[0_0_10px_rgba(0,245,212,0.5)]">
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#A855F7]/45 to-transparent blur-[2px]" />
+      <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-theme-accent/60 to-transparent relative shadow-[0_0_12px_var(--accent-glow-lg)]">
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-theme-text/25 to-transparent blur-[2px]" />
       </div>
     </div>
   </div>
@@ -50,17 +50,17 @@ const App = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-black">
+      <div className="min-h-screen flex items-center justify-center bg-theme-bg">
         <div className="relative">
           {/* Container */}
-          <div className="border-2 border-white/20 rounded-xl px-12 py-6 overflow-hidden relative">
+          <div className="border-2 border-theme-text/25 rounded-xl px-12 py-6 overflow-hidden relative shadow-[0_0_30px_var(--accent-glow-sm)]">
             {/* Animated fill */}
-            <div className="absolute inset-0 bg-[#00D4B4] origin-left animate-pulse" style={{
+            <div className="absolute inset-0 bg-theme-accent origin-left animate-pulse" style={{
               animation: 'fillLeftToRight 2s ease-in-out infinite',
               transformOrigin: 'left'
             }}></div>
             {/* Text */}
-            <div className="relative z-10 text-white font-bold text-2xl tracking-wide">Utkarsh</div>
+            <div className="relative z-10 text-theme-text font-bold text-2xl tracking-wide">Utkarsh</div>
           </div>
           {/* CSS Animation */}
           <style jsx>{`
@@ -76,7 +76,7 @@ const App = () => {
   }
 
   return (
-    <div className="relative min-h-screen bg-black text-white selection:bg-[#00D4B4] selection:text-black">
+    <div className="relative min-h-screen bg-theme-bg text-theme-text selection:bg-theme-accent selection:text-theme-text">
       <CustomCursor />
       <div className="tech-font">
         <Header />

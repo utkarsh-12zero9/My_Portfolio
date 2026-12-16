@@ -18,7 +18,7 @@ const ProjectCard = ({ project, index }) => {
 
     return (
         <motion.div
-            className="group relative border border-white bg-gray-950/60 overflow-hidden rounded-2xl hover:shadow-[0_0_35px_rgba(0,245,212,0.2)] transition-all duration-500 backdrop-blur-xl"
+            className="group relative border border-theme-text/25 bg-theme-bg/90 overflow-hidden rounded-2xl hover:border-theme-accent/60 hover:shadow-[0_0_35px_var(--accent-glow-sm)] transition-all duration-500 backdrop-blur-xl"
             onMouseMove={handleMouseMove}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -33,8 +33,8 @@ const ProjectCard = ({ project, index }) => {
                     background: useMotionTemplate`
                         radial-gradient(
                             550px circle at ${mouseX}px ${mouseY}px,
-                            rgba(0, 245, 212, 0.35),
-                            rgba(123, 63, 228, 0.18) 40%,
+                            color-mix(in srgb, var(--accent-color) 32%, transparent),
+                            color-mix(in srgb, var(--text-color) 8%, transparent) 40%,
                             transparent 75%
                         )
                     `,
@@ -44,7 +44,7 @@ const ProjectCard = ({ project, index }) => {
             <div className="relative h-full flex flex-col">
                 {/* Project Image */}
                 <div className="relative overflow-hidden h-56">
-                    <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-gray-900/90 z-10" />
+                    <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-theme-bg/95 z-10" />
                     <img
                         src={project.image}
                         alt={project.title}
@@ -53,7 +53,7 @@ const ProjectCard = ({ project, index }) => {
 
                     {/* Category Badge */}
                     <div className="absolute top-4 left-4 z-20">
-                        <span className="px-3 py-1.5 text-xs font-semibold font-['Inter'] bg-gray-900/80 text-[#00D4B4] border border-[#00D4B4]/50 rounded-full backdrop-blur-xl shadow-lg" style={{ textShadow: '0 2px 10px rgba(0, 0, 0, 0.5)' }}>
+                        <span className="px-3 py-1.5 text-xs font-semibold font-['Inter'] bg-theme-bg/85 text-theme-accent border border-theme-accent/50 rounded-full backdrop-blur-xl shadow-lg" style={{ textShadow: '0 2px 10px rgba(0, 0, 0, 0.5)' }}>
                             {project.category}
                         </span>
                     </div>
@@ -65,7 +65,7 @@ const ProjectCard = ({ project, index }) => {
                                 href={project.github}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="p-2.5 rounded-xl bg-gray-900/80 hover:bg-[#00D4B4]/20 border border-white/20 hover:border-[#00D4B4]/50 text-white/80 hover:text-[#00D4B4] transition-all duration-300 backdrop-blur-md shadow-lg hover:scale-105"
+                                className="p-2.5 rounded-xl bg-theme-bg/85 hover:bg-theme-accent/20 border border-theme-text/25 hover:border-theme-accent/60 text-theme-text/85 hover:text-theme-accent transition-all duration-300 backdrop-blur-md shadow-lg hover:scale-105"
                                 aria-label={`View ${project.title} source code on GitHub`}
                             >
                                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -78,7 +78,7 @@ const ProjectCard = ({ project, index }) => {
                                 href={project.link}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="p-2.5 rounded-xl bg-gray-900/80 hover:bg-[#00D4B4]/20 border border-white/20 hover:border-[#00D4B4]/50 text-white/80 hover:text-[#00D4B4] transition-all duration-300 backdrop-blur-md shadow-lg hover:scale-105"
+                                className="p-2.5 rounded-xl bg-theme-bg/85 hover:bg-theme-accent/20 border border-theme-text/25 hover:border-theme-accent/60 text-theme-text/85 hover:text-theme-accent transition-all duration-300 backdrop-blur-md shadow-lg hover:scale-105"
                                 aria-label={`View ${project.title} live demo`}
                             >
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -91,11 +91,11 @@ const ProjectCard = ({ project, index }) => {
 
                 {/* Content */}
                 <div className="p-6 flex-1 flex flex-col">
-                    <h3 className="text-2xl font-bold font-['Montserrat'] text-white mb-3 group-hover:text-[#00D4B4] transition-colors duration-300">
+                    <h3 className="text-2xl font-bold font-['Montserrat'] text-theme-accent mb-3 group-hover:text-theme-text transition-colors duration-300">
                         {project.title}
                     </h3>
 
-                    <p className="text-gray-400 font-['Inter'] text-sm leading-relaxed mb-6 flex-1">
+                    <p className="text-theme-text/80 font-['Inter'] text-sm leading-relaxed mb-6 flex-1">
                         {project.description}
                     </p>
 
@@ -104,7 +104,7 @@ const ProjectCard = ({ project, index }) => {
                         {project.tech.map((tech, techIndex) => (
                             <span
                                 key={techIndex}
-                                className="px-3 py-1 text-xs font-medium font-['Fira Code'] bg-white/5 text-gray-300 rounded-lg border border-white/10 group-hover:border-[#00D4B4]/20 group-hover:text-[#00D4B4] transition-all duration-300"
+                                className="px-3 py-1 text-xs font-medium font-['Fira Code'] bg-theme-text/5 text-theme-text/85 rounded-lg border border-theme-text/15 group-hover:border-theme-accent/35 group-hover:text-theme-text transition-all duration-300"
                             >
                                 {tech}
                             </span>
@@ -186,10 +186,10 @@ const Projects = () => {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
                 >
-                    <h2 className="text-4xl md:text-6xl font-bold font-['Montserrat'] mb-6">
-                        Selected <span className="text-[#00D4B4]">Works</span>
+                    <h2 className="text-4xl md:text-6xl font-bold font-['Montserrat'] mb-6 text-theme-text">
+                        Selected <span className="text-theme-accent">Works</span>
                     </h2>
-                    <p className="text-gray-400 max-w-2xl text-lg leading-relaxed">
+                    <p className="text-theme-text/75 max-w-2xl text-lg leading-relaxed">
                         A collection of projects that showcase my passion for building robust and beautiful web applications.
                     </p>
                 </motion.div>
@@ -205,7 +205,7 @@ const Projects = () => {
                             type="button"
                             onClick={() => setShowAllProjects((showAll) => !showAll)}
                             aria-expanded={showAllProjects}
-                            className="px-6 py-3 rounded-xl border border-[#00D4B4]/50 text-[#00D4B4] hover:bg-[#00D4B4]/10 transition-colors duration-300"
+                            className="px-6 py-3 rounded-xl border border-theme-accent/60 text-theme-text hover:bg-theme-accent hover:text-theme-bg hover:shadow-[0_0_20px_var(--accent-glow-md)] transition-all duration-300"
                         >
                             {showAllProjects ? "Show less" : "Show more"}
                         </button>
