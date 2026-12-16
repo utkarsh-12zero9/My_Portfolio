@@ -15,9 +15,9 @@
   /* =====================================================================
      MASTER THEME COLORS — Change these 3 values to retheme the whole site
      ===================================================================== */
-  --bg-color: #080808;
-  --text-color: #CDCBCA;
-  --accent-color: #D41514;
+  --bg-color: #000000;
+  --text-color: #dcdad9;
+  --accent-color: #00af75;
 
   /* Auto-derived tokens (update automatically from the 3 colors above) */
   --surface-color: color-mix(in srgb, var(--bg-color) 95%, var(--text-color));
